@@ -12,7 +12,7 @@ RUN git clone https://github.com/ostris/ai-toolkit.git /app/ai-toolkit \
     && cd /app/ai-toolkit \
     && git checkout "$AI_TOOLKIT_COMMIT"
 WORKDIR /app/ai-toolkit
-RUN pip install --no-cache-dir -r requirements.txt
+RUN pip install --no-cache-dir --break-system-packages -r requirements.txt
 
 # One or more switchable dataset profiles are baked into the image by
 # scripts/dataset_tool.py prepare-build.  DATASET_PROFILE selects among them
