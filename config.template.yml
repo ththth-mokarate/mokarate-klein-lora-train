@@ -22,6 +22,8 @@ config:
           caption_dropout_rate: 0.05
           shuffle_tokens: false
           cache_latents_to_disk: true
+          num_workers: 0
+          prefetch_factor: null
           resolution: [1024]
       train:
         batch_size: 1
@@ -51,7 +53,7 @@ config:
       sample:
         sampler: "flowmatch"
         sample_every: __SAVE_EVERY__
-        sample_start_step: 0
+        sample_start_step: 250
         width: 832
         height: 1216
         prompts: __SAMPLE_PROMPTS__

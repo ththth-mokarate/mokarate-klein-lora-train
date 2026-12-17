@@ -1,5 +1,6 @@
 #!/bin/bash
 set -u
+export PYTHONUNBUFFERED=1
 
 # Select a baked dataset profile without rebuilding the image.  Set
 # DATASET_PROFILE before starting the Salad group; changing it on a running
@@ -19,7 +20,7 @@ if [ ! -d "$DATASET_DIR" ] || [ ! -f "$MANIFEST" ]; then
   echo "available profiles:" | tee -a "$OUTPUT_DIR/train.log"
   ls /app/datasets | tee -a "$OUTPUT_DIR/train.log"
   echo "exit=2" > "$OUTPUT_DIR/TRAINING_DONE"
-  python3 /app/server.py &
+  python3 -u /app/server.py &
   sleep infinity
 fi
 
@@ -39,13 +40,13 @@ RENDER_EXIT=$?
 if [ "$RENDER_EXIT" -ne 0 ]; then
   cat "$OUTPUT_DIR/render-config.log" > "$OUTPUT_DIR/train.log"
   echo "exit=${RENDER_EXIT}" > "$OUTPUT_DIR/TRAINING_DONE"
-  python3 /app/server.py &
+  python3 -u /app/server.py &
   sleep infinity
 fi
 
 # Start the file server first so /ready passes and checkpoints can be
 # harvested incrementally while ai-toolkit trains.
-nohup python3 /app/server.py > /app/server.log 2>&1 &
+nohup python3 -u /app/server.py > /app/server.log 2>&1 &
 
 if [ "${TRAINING_DRY_RUN:-0}" = "1" ]; then
   echo "dry run: config rendered for profile ${PROFILE}" > "$OUTPUT_DIR/train.log"
@@ -54,7 +55,7 @@ if [ "${TRAINING_DRY_RUN:-0}" = "1" ]; then
 fi
 
 cd /app/ai-toolkit
-python run.py /app/config.yml > "$OUTPUT_DIR/train.log" 2>&1
+python -u run.py /app/config.yml > "$OUTPUT_DIR/train.log" 2>&1
 TRAIN_EXIT=$?
 echo "exit=${TRAIN_EXIT}" > "$OUTPUT_DIR/TRAINING_DONE"
 
