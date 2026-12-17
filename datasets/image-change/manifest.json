@@ -1,0 +1,371 @@
+{
+  "profile": "image-change",
+  "status": "ready-candidate",
+  "description": "イメチェン後のモカラテ。種パネル14枚（背景文字のある12・14・15と重複する09を除外）とMultiple-Angles LoRA生成19枚の最終選定33枚。ユウの原寸確認待ち。",
+  "trigger_word": "mkrte22",
+  "image_count": 33,
+  "sample_prompts": [
+    "mkrte22, a young woman wearing a tight white short-sleeve top, an extremely short black pleated miniskirt and black thigh-high socks, sitting by a cafe window, both plump raised nipples clearly visible through the thin white fabric, flushed cheeks and parted lips",
+    "mkrte22, a young woman wearing a cream sweater-vest uniform outfit with a white short-sleeve shirt, a teal bow tie and a green plaid pleated miniskirt, standing in a bright shopping mall, full body, both plump raised nipples visible as bumps through the sweater vest",
+    "mkrte22, a young woman wearing a white ribbed sweater mini dress and black thigh-high stockings, standing in a bright shopping mall, full body, both plump raised nipples visible only as raised shapes through the opaque knit",
+    "mkrte22, a close-up portrait of a young woman by a cafe window, flushed cheeks, dazed eyes and parted lips, face filling most of the frame",
+    "mkrte22, a young woman wearing a tight white short-sleeve top and an extremely short black pleated miniskirt, walking through a busy shopping street, full body, both plump raised nipples clearly visible through the thin white fabric"
+  ],
+  "caption_policy": {
+    "caption_variable_traits": [
+      "outfit",
+      "place",
+      "pose",
+      "expression"
+    ],
+    "do_not_caption_invariant_traits": [
+      "new face identity",
+      "short layered dark-brown bob hair",
+      "thin oval glasses",
+      "extreme bust waist and hip silhouette"
+    ],
+    "notes": "トリガーは mkrte22 で確定。胸の形はユウが承認済みで、一つの大きな塊に見えること自体は欠陥にしない。ただし乳首はぷっくり隆起させる。制服風の cream sweater-vest uniform outfit と白セーターの white ribbed sweater mini dress はユウのお気に入りなので、キャプションと評価プロンプトで同じ言い回しを使い呼び出しやすくする。",
+    "trigger_first": true
+  },
+  "warnings": [
+    "long edge below 1024px: 01_01_face_three_quarter_window.jpg is 627x627",
+    "long edge below 1024px: 02_02_face_profile.jpg is 627x627",
+    "long edge below 1024px: 03_03_face_front_brick.jpg is 627x627",
+    "long edge below 1024px: 04_04_face_low_angle_trees.jpg is 627x627",
+    "long edge below 1024px: 05_05_blue_shirt_bookstore_front.jpg is 683x682",
+    "long edge below 1024px: 06_06_burgundy_turtleneck_library.jpg is 682x682",
+    "long edge below 1024px: 07_07_green_parka_park_profile.jpg is 683x682"
+  ],
+  "entries": [
+    {
+      "output_stem": "01_01_face_three_quarter_window",
+      "source_stem": "01_01_face_three_quarter_window",
+      "source_dir": "/home/hatch/workspace/bonsai-local/klein-lora-training/datasets/image-change-final",
+      "width": 627,
+      "height": 627,
+      "image_sha256": "be44e1e0262723f984c17ba3f97b4dbf6354babbfcb36deac00b019caca60ae5",
+      "caption_sha256": "dadb31034b09966f980d55299ea940f89f74304d6f0e4a0e817fba94c7fc23fd",
+      "repeat_index": 1
+    },
+    {
+      "output_stem": "02_02_face_profile",
+      "source_stem": "02_02_face_profile",
+      "source_dir": "/home/hatch/workspace/bonsai-local/klein-lora-training/datasets/image-change-final",
+      "width": 627,
+      "height": 627,
+      "image_sha256": "864c876b26a6b3dc91ac8e2bc3f99dde8c839d4a74342eafb5563576695035e2",
+      "caption_sha256": "a84b0c6355661cfaa6f3c0fd3400747efd992c984d50f1f185c7632bd9447666",
+      "repeat_index": 1
+    },
+    {
+      "output_stem": "03_03_face_front_brick",
+      "source_stem": "03_03_face_front_brick",
+      "source_dir": "/home/hatch/workspace/bonsai-local/klein-lora-training/datasets/image-change-final",
+      "width": 627,
+      "height": 627,
+      "image_sha256": "e906d6d41fff984efe31c82892e6be9337946aeaf7c359c23cd34ee6095fc18b",
+      "caption_sha256": "00fa74c71a656f76c7a8d5fab39b07569a838625bd394b85b017d327751cbdec",
+      "repeat_index": 1
+    },
+    {
+      "output_stem": "04_04_face_low_angle_trees",
+      "source_stem": "04_04_face_low_angle_trees",
+      "source_dir": "/home/hatch/workspace/bonsai-local/klein-lora-training/datasets/image-change-final",
+      "width": 627,
+      "height": 627,
+      "image_sha256": "d70fba38651b78cb9374add65386de83433fb1448807b0258620a405621e0de7",
+      "caption_sha256": "02fbf26d9ac2ff5faaeb94c91adc2ec54e81d72c462cce154bb5bb76ab32ca70",
+      "repeat_index": 1
+    },
+    {
+      "output_stem": "05_05_blue_shirt_bookstore_front",
+      "source_stem": "05_05_blue_shirt_bookstore_front",
+      "source_dir": "/home/hatch/workspace/bonsai-local/klein-lora-training/datasets/image-change-final",
+      "width": 683,
+      "height": 682,
+      "image_sha256": "162e95c7c0fb274be9536c62f9fb1e2f77f7614b52dbf55bb49a025beac8489f",
+      "caption_sha256": "4591a811be705fc9628fcf5fd1613aa278413abf1254a5a5dfd92130458de780",
+      "repeat_index": 1
+    },
+    {
+      "output_stem": "06_06_burgundy_turtleneck_library",
+      "source_stem": "06_06_burgundy_turtleneck_library",
+      "source_dir": "/home/hatch/workspace/bonsai-local/klein-lora-training/datasets/image-change-final",
+      "width": 682,
+      "height": 682,
+      "image_sha256": "03e4208472358f5f526b0c9fad2eaa09072d2fee1aa39ce636070e260a0fc615",
+      "caption_sha256": "f4cd4e48cd34d03ca9f79a9931d483dff7b2a81d43fb3038286fee7f6bc1e92f",
+      "repeat_index": 1
+    },
+    {
+      "output_stem": "07_07_green_parka_park_profile",
+      "source_stem": "07_07_green_parka_park_profile",
+      "source_dir": "/home/hatch/workspace/bonsai-local/klein-lora-training/datasets/image-change-final",
+      "width": 683,
+      "height": 682,
+      "image_sha256": "e786cc218866451616e1229a686abb2d6c05307ad95ddea6042c9f8b7924e895",
+      "caption_sha256": "45a16df47e7231dc9963d3e7658fff1f53ef3a71cfb879cfec5a17f42e02b115",
+      "repeat_index": 1
+    },
+    {
+      "output_stem": "08_08_navy_coat_gallery_front",
+      "source_stem": "08_08_navy_coat_gallery_front",
+      "source_dir": "/home/hatch/workspace/bonsai-local/klein-lora-training/datasets/image-change-final",
+      "width": 512,
+      "height": 1024,
+      "image_sha256": "eecd319f257aaf7c0607bcd61cfadb0232b5a45e5c8b12cc83a01eb0b434554d",
+      "caption_sha256": "c89603160337b6bb1473594df4203ffc4c06ba4b34b11d9128f957c037fb6b7b",
+      "repeat_index": 1
+    },
+    {
+      "output_stem": "09_10_navy_coat_gallery_back",
+      "source_stem": "09_10_navy_coat_gallery_back",
+      "source_dir": "/home/hatch/workspace/bonsai-local/klein-lora-training/datasets/image-change-final",
+      "width": 512,
+      "height": 1024,
+      "image_sha256": "bf1ce6d183ddffcc273f589bc11ddb85c04b92c17a9ef24ef2a2ed8dd2768d86",
+      "caption_sha256": "0cd6263576d3fa65c74e323497dc3019a0b709d667f1299460229b18e05fb7c4",
+      "repeat_index": 1
+    },
+    {
+      "output_stem": "10_11_uniform_squat_front",
+      "source_stem": "10_11_uniform_squat_front",
+      "source_dir": "/home/hatch/workspace/bonsai-local/klein-lora-training/datasets/image-change-final",
+      "width": 512,
+      "height": 1024,
+      "image_sha256": "5c3e302669634dc1b866a5a83fc56f133156422f514c52dca8f23019f3b105d1",
+      "caption_sha256": "16853cc416b927bda0720d82bb92593f4e55cab039b0a3c9091cfaac0009d025",
+      "repeat_index": 1
+    },
+    {
+      "output_stem": "11_13_uniform_squat_back",
+      "source_stem": "11_13_uniform_squat_back",
+      "source_dir": "/home/hatch/workspace/bonsai-local/klein-lora-training/datasets/image-change-final",
+      "width": 512,
+      "height": 1024,
+      "image_sha256": "9390fbb44753ab9ac30147014064bde0763f67a232696ed743eb9c0ca127e0c5",
+      "caption_sha256": "f5bcb3bb6838186468e9ed58e6acb8076702ef381949b43925d60f824074dc07",
+      "repeat_index": 1
+    },
+    {
+      "output_stem": "12_16_cream_dress_front",
+      "source_stem": "12_16_cream_dress_front",
+      "source_dir": "/home/hatch/workspace/bonsai-local/klein-lora-training/datasets/image-change-final",
+      "width": 512,
+      "height": 1024,
+      "image_sha256": "af213e36f27175ae9e915f945f862a2f33ab35b9bff93b564fb88d1f320a0b22",
+      "caption_sha256": "7934e7937d4359389c8cb509e8a4e91e6d46cdf4e11f9b2f889e86b79002082b",
+      "repeat_index": 1
+    },
+    {
+      "output_stem": "13_17_cream_dress_profile",
+      "source_stem": "13_17_cream_dress_profile",
+      "source_dir": "/home/hatch/workspace/bonsai-local/klein-lora-training/datasets/image-change-final",
+      "width": 512,
+      "height": 1024,
+      "image_sha256": "e39a1b65c1fd0c5b654345de1cf34dde94883d9b448afe745db4fce2b419a251",
+      "caption_sha256": "33fb7cf7406ccb0fef4f1135e5cc53613c86db8e760e52ed34ebcf70254a30c5",
+      "repeat_index": 1
+    },
+    {
+      "output_stem": "14_18_cream_dress_back",
+      "source_stem": "14_18_cream_dress_back",
+      "source_dir": "/home/hatch/workspace/bonsai-local/klein-lora-training/datasets/image-change-final",
+      "width": 512,
+      "height": 1024,
+      "image_sha256": "b5f5856fc1a97a70e40a65e454db48d35f808523925c1cc1661f944ef5f580e8",
+      "caption_sha256": "ed18c6a1c0c81f57b2336ec41c35c950611e5dc8aa82f17b72a7f6d59215dc21",
+      "repeat_index": 1
+    },
+    {
+      "output_stem": "15_a05_blue_front_right_closeup",
+      "source_stem": "15_a05_blue_front_right_closeup",
+      "source_dir": "/home/hatch/workspace/bonsai-local/klein-lora-training/datasets/image-change-final",
+      "width": 1024,
+      "height": 1024,
+      "image_sha256": "1c105e9d3e7a3497919da8865fb0af8fbf58cfad8d790b007f9685341e0bbc5f",
+      "caption_sha256": "f54abd7679956efca5be5fcedbf1eae10e7c2325e7b6ec8bf01b3b080da99434",
+      "repeat_index": 1
+    },
+    {
+      "output_stem": "16_a05_blue_front_right_elevated",
+      "source_stem": "16_a05_blue_front_right_elevated",
+      "source_dir": "/home/hatch/workspace/bonsai-local/klein-lora-training/datasets/image-change-final",
+      "width": 1024,
+      "height": 1024,
+      "image_sha256": "048058f0ce3eff8e8cb426fe75777e0616d96a0c1ad1ff8df0bd292be4fc9451",
+      "caption_sha256": "712904618fdd4fef5dafdf4704038861996afc2be614c63fd84f17b65547a343",
+      "repeat_index": 1
+    },
+    {
+      "output_stem": "17_a05_blue_front_left_low",
+      "source_stem": "17_a05_blue_front_left_low",
+      "source_dir": "/home/hatch/workspace/bonsai-local/klein-lora-training/datasets/image-change-final",
+      "width": 1024,
+      "height": 1024,
+      "image_sha256": "0709a7eb8846bbed25752aede573155578a0bd68124594d2f6e64e7da5cca02c",
+      "caption_sha256": "67e805532d77e837764601e3f7db7ffecfa14b0bf7f5d6070e55569c86f91d2f",
+      "repeat_index": 1
+    },
+    {
+      "output_stem": "18_a06_burgundy_front_right",
+      "source_stem": "18_a06_burgundy_front_right",
+      "source_dir": "/home/hatch/workspace/bonsai-local/klein-lora-training/datasets/image-change-final",
+      "width": 1024,
+      "height": 1024,
+      "image_sha256": "86ff39d6e7aa02c860e276c8b36bac3bf951fc5bec63bce14ddae2e289c37bd6",
+      "caption_sha256": "05fd008fa7c5aae7625a676a02a8e2efb40b5b5cfc51ccf6d2d1f85603a07779",
+      "repeat_index": 1
+    },
+    {
+      "output_stem": "19_a06_burgundy_front_right_closeup",
+      "source_stem": "19_a06_burgundy_front_right_closeup",
+      "source_dir": "/home/hatch/workspace/bonsai-local/klein-lora-training/datasets/image-change-final",
+      "width": 1024,
+      "height": 1024,
+      "image_sha256": "0d6e2ba93d2d7b445557090540ff1796052ea81e614d21c1e2b35a218581e4c5",
+      "caption_sha256": "6b38938a7133263009723a05bfd747f6faef713457d9a23ba23baa4beee8441f",
+      "repeat_index": 1
+    },
+    {
+      "output_stem": "20_a07_parka_front_left",
+      "source_stem": "20_a07_parka_front_left",
+      "source_dir": "/home/hatch/workspace/bonsai-local/klein-lora-training/datasets/image-change-final",
+      "width": 1024,
+      "height": 1024,
+      "image_sha256": "a50db7bada83e70c846babc296f5e34825ea5d3371f95f02d9d89e50d4d1d6e9",
+      "caption_sha256": "915f9b586df5a6624f6c988007a1ee951192e41dae38c5a035136937ebeb3f3f",
+      "repeat_index": 1
+    },
+    {
+      "output_stem": "21_a07_parka_back_left",
+      "source_stem": "21_a07_parka_back_left",
+      "source_dir": "/home/hatch/workspace/bonsai-local/klein-lora-training/datasets/image-change-final",
+      "width": 1024,
+      "height": 1024,
+      "image_sha256": "a359f2beef7786773f76755f6b3a7b009d0ba56c4ab61431f69e302f76d90734",
+      "caption_sha256": "99217b46a9ee08a168fce41ae15df63453051b4c2d958310253cd4b66982039a",
+      "repeat_index": 1
+    },
+    {
+      "output_stem": "22_a08_coat_front_right",
+      "source_stem": "22_a08_coat_front_right",
+      "source_dir": "/home/hatch/workspace/bonsai-local/klein-lora-training/datasets/image-change-final",
+      "width": 720,
+      "height": 1456,
+      "image_sha256": "b2b404c63fb27df9a09d06a9c8db6df6dc61d044cb50b60233989e2ebb54d3a7",
+      "caption_sha256": "8dc09b4926166416479bfcbadd9131766db9aa09ffdaa06be4a040c53cf77316",
+      "repeat_index": 1
+    },
+    {
+      "output_stem": "23_a08_coat_front_left_low",
+      "source_stem": "23_a08_coat_front_left_low",
+      "source_dir": "/home/hatch/workspace/bonsai-local/klein-lora-training/datasets/image-change-final",
+      "width": 720,
+      "height": 1456,
+      "image_sha256": "8c531a33439c4ce4a8ddf741788eaf42b8b3a0058c952fb27b4ea48088b4e594",
+      "caption_sha256": "ac8514f45d6010cd6627069fcc6adebff7d9e256592279ea5894d52511341fad",
+      "repeat_index": 1
+    },
+    {
+      "output_stem": "24_a08_coat_front_right_closeup",
+      "source_stem": "24_a08_coat_front_right_closeup",
+      "source_dir": "/home/hatch/workspace/bonsai-local/klein-lora-training/datasets/image-change-final",
+      "width": 720,
+      "height": 1456,
+      "image_sha256": "6dcb409f36a49d9a6efaa45d2c0b20f1e5a0cd0a4f200bbfe6ea6484d32e8434",
+      "caption_sha256": "822e3a0bc448cff9ff8dbc28312ac8c00d27df3908e1aac2c4e7405fd6ce9e33",
+      "repeat_index": 1
+    },
+    {
+      "output_stem": "25_a08_coat_back_left",
+      "source_stem": "25_a08_coat_back_left",
+      "source_dir": "/home/hatch/workspace/bonsai-local/klein-lora-training/datasets/image-change-final",
+      "width": 720,
+      "height": 1456,
+      "image_sha256": "eed0cfd1b598bed6efc0d9d6f6db8512e47d9b5052f8f71c723dbe7f87fe7ae5",
+      "caption_sha256": "e433933777ca1aaf23f463950fe3582c668b3542624557e260ee7c1564b701cf",
+      "repeat_index": 1
+    },
+    {
+      "output_stem": "26_a11_uniform_front_right",
+      "source_stem": "26_a11_uniform_front_right",
+      "source_dir": "/home/hatch/workspace/bonsai-local/klein-lora-training/datasets/image-change-final",
+      "width": 720,
+      "height": 1456,
+      "image_sha256": "4c2db947e040946318314e681fc7a4762cf5eae14ea165491b0e008afb82ffb5",
+      "caption_sha256": "d7443a0564bc235932320357d9807178179e6fa46feab029615211462905b4e3",
+      "repeat_index": 1
+    },
+    {
+      "output_stem": "27_a11_uniform_back_right",
+      "source_stem": "27_a11_uniform_back_right",
+      "source_dir": "/home/hatch/workspace/bonsai-local/klein-lora-training/datasets/image-change-final",
+      "width": 720,
+      "height": 1456,
+      "image_sha256": "7adaba3eb13046c6d061f5bbb95da256e161b292ea0c573133a1d10b82b06eb3",
+      "caption_sha256": "3cb8f05332bafd29c444931586c81c8ea9648c9d744fbfa7e98df76fa5989040",
+      "repeat_index": 1
+    },
+    {
+      "output_stem": "28_a11_uniform_front_right_elevated",
+      "source_stem": "28_a11_uniform_front_right_elevated",
+      "source_dir": "/home/hatch/workspace/bonsai-local/klein-lora-training/datasets/image-change-final",
+      "width": 720,
+      "height": 1456,
+      "image_sha256": "df08b12b494c839f976140b30f83315ed100305ad3cea8db8ef2d5df4f455f3e",
+      "caption_sha256": "a5e9a78b31bd26b901d50d16f9f94d843ded98ef0a89e795f658f67e116521b2",
+      "repeat_index": 1
+    },
+    {
+      "output_stem": "29_a11_uniform_front_right_closeup",
+      "source_stem": "29_a11_uniform_front_right_closeup",
+      "source_dir": "/home/hatch/workspace/bonsai-local/klein-lora-training/datasets/image-change-final",
+      "width": 720,
+      "height": 1456,
+      "image_sha256": "c6a2ef70072fde76449220547c3e35d8487acd97f230c6cfb06a96426cd8cb59",
+      "caption_sha256": "386a9aee435f147a0794dd54999531748361828cf317dca2d1cead62257077cb",
+      "repeat_index": 1
+    },
+    {
+      "output_stem": "30_a16_sweater_front_right",
+      "source_stem": "30_a16_sweater_front_right",
+      "source_dir": "/home/hatch/workspace/bonsai-local/klein-lora-training/datasets/image-change-final",
+      "width": 720,
+      "height": 1456,
+      "image_sha256": "abcb588b0880ddaa606f87fbb394ffc9ad13ac347c62310cdad25ea9d68f6c01",
+      "caption_sha256": "1d78ed339c566902138cd9eadf8f7a1acbc924c47138c57b2114cc8702eb468d",
+      "repeat_index": 1
+    },
+    {
+      "output_stem": "31_a16_sweater_front_left",
+      "source_stem": "31_a16_sweater_front_left",
+      "source_dir": "/home/hatch/workspace/bonsai-local/klein-lora-training/datasets/image-change-final",
+      "width": 720,
+      "height": 1456,
+      "image_sha256": "1a5cde3b6133f463b2dd994f124d47c27c16f4d69d1ed9325bef194b78ad59fa",
+      "caption_sha256": "251a6fc61c51900274407eed9461834fe4bbfdb5467de7306a480a73b00c7c4d",
+      "repeat_index": 1
+    },
+    {
+      "output_stem": "32_a16_sweater_back_right",
+      "source_stem": "32_a16_sweater_back_right",
+      "source_dir": "/home/hatch/workspace/bonsai-local/klein-lora-training/datasets/image-change-final",
+      "width": 720,
+      "height": 1456,
+      "image_sha256": "76892c2109c34b6db45fed85ba95f3c6346028308eedd9f159e45074e05617c3",
+      "caption_sha256": "02f90702f636de759efca641c2a39117928b038d93ec37a3e27ec1f55a0b59c6",
+      "repeat_index": 1
+    },
+    {
+      "output_stem": "33_a16_sweater_front_right_elevated",
+      "source_stem": "33_a16_sweater_front_right_elevated",
+      "source_dir": "/home/hatch/workspace/bonsai-local/klein-lora-training/datasets/image-change-final",
+      "width": 720,
+      "height": 1456,
+      "image_sha256": "7e39b3b4928c7d9ce80bc988294fbc80215f4e0a7908ff1fcb4d0eb1e2791799",
+      "caption_sha256": "b564e098368ff8d02ef34ef28ba6abfffd0e15fff881f6a3b899984fd1a67ca5",
+      "repeat_index": 1
+    }
+  ]
+}

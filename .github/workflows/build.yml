@@ -1,0 +1,126 @@
+name: Build Mokarate Klein LoRA train image
+# ai-toolkit LoRA training image for SaladCloud: FLUX.2 Klein 4B base,
+# dataset (33 images + captions) and config template baked in; the
+# entrypoint renders the config, starts a file server (Salad /ready probe
+# + checkpoint harvest) and runs training. Verify asserts every layer
+# < 10 GB (GHCR limit) and total < 35 GB (Salad limit) before promoting
+# the test tag to :klein1.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: build-klein-lora-train
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      TARGET: ghcr.io/ththth-mokarate/mokarate-klein-lora-train:klein1
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Free disk space
+        uses: jlumbroso/free-disk-space@cf1e78c50ca91e757bab3edc229027eebfc07871
+        with:
+          tool-cache: true
+          android: true
+          dotnet: true
+          haskell: true
+          large-packages: true
+          docker-images: true
+          swap-storage: true
+
+      - name: Check disk space
+        run: |
+          set -euo pipefail
+          df -h .
+          available=$(df -PB1 . | awk 'NR==2 {print $4}')
+          if (( available < 40 * 1024 * 1024 * 1024 )); then
+            echo "::error::less than 40 GiB free disk, refusing to build"
+            exit 1
+          fi
+
+      - name: Install crane 0.22.1 (checksum-verified)
+        run: |
+          set -euo pipefail
+          VERSION=v0.22.1
+          ARCHIVE=go-containerregistry_Linux_x86_64.tar.gz
+          SHA256=0ab7a1d6932a213aed964ce97666c3077fe691c8606413674a8b3e0b9ec4cda0
+          URL="https://github.com/google/go-containerregistry/releases/download/${VERSION}"
+          cd /tmp
+          curl -fsSL --retry 3 -o "$ARCHIVE" "$URL/$ARCHIVE"
+          echo "$SHA256  $ARCHIVE" | sha256sum -c -
+          tar --no-same-owner -xzf "$ARCHIVE" -C /tmp crane
+          sudo install -m 755 /tmp/crane /usr/local/bin/crane
+          crane version
+
+      - name: Login to GHCR
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+
+      - name: Build and push test tag
+        run: |
+          set -euo pipefail
+          echo "TEST_TAG=$TARGET-test-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_ENV"
+          docker build -t "$TARGET-test-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" -f Dockerfile .
+          docker push "$TARGET-test-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          docker images "$TARGET-test-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+
+      - name: Verify test image
+        run: |
+          set -euo pipefail
+          crane config "$TEST_TAG" > target.json
+          crane manifest "$TEST_TAG" > manifest.json
+          python3 - <<'PY'
+          import json
+          target = json.load(open("target.json"))
+          manifest = json.load(open("manifest.json"))
+          assert target["architecture"] == "amd64" and target["os"] == "linux"
+          assert not target["config"].get("Entrypoint"), target["config"].get("Entrypoint")
+          assert target["config"].get("Cmd") == ["/app/entrypoint.sh"], target["config"].get("Cmd")
+          layers = manifest["layers"]
+          total = sum(x["size"] for x in layers) + manifest["config"]["size"]
+          print(f"compressed image: {total/1e9:.2f} GB; largest layer: {max(x['size'] for x in layers)/1e9:.2f} GB; layers: {len(layers)}")
+          assert all(x["size"] < 10_000_000_000 for x in layers), "GHCR layer size limit exceeded"
+          assert total < 35_000_000_000, "Salad image size limit (35 GB compressed) exceeded"
+          print("manifest verified: Cmd (no Entrypoint), arch, size within limits")
+          PY
+          crane digest "$TEST_TAG"
+          AI_TK_COMMIT=$(docker run --rm --entrypoint git "$TEST_TAG" -C /app/ai-toolkit rev-parse HEAD)
+          echo "ai-toolkit commit in image: $AI_TK_COMMIT"
+          echo "ai-toolkit commit: $AI_TK_COMMIT" >> "$GITHUB_STEP_SUMMARY"
+          docker run --rm --entrypoint sh "$TEST_TAG" -c '
+            set -e
+            test -f /app/ai-toolkit/run.py
+            test -f /app/config.template.yml
+            test -f /app/server.py
+            test -x /app/entrypoint.sh
+            img=$(ls /app/datasets/image-change/*.jpg /app/datasets/image-change/*.png | wc -l)
+            txt=$(ls /app/datasets/image-change/*.txt | wc -l)
+            echo "dataset: $img images, $txt txt"
+            test "$img" = "33" && test "$txt" = "33"
+            python3 /app/render_config.py --template /app/config.template.yml \
+              --manifest /app/manifests/image-change.json \
+              --dataset-dir /app/datasets/image-change \
+              --output /tmp/config.yml --run-name verify \
+              --steps 2000 --rank 32 --alpha 32 --learning-rate 1e-4 --save-every 250
+            grep -q "FLUX.2-klein-base-4B" /tmp/config.yml
+            grep -q "mkrte22" /tmp/config.yml
+            echo "config render verified"
+          '
+          docker run --rm --entrypoint python3 "$TEST_TAG" -c "import torch; print('torch', torch.__version__, 'cuda', torch.version.cuda)"
+
+      - name: Promote test tag to klein1
+        run: |
+          set -euo pipefail
+          EXPECTED=$(crane digest "$TEST_TAG")
+          crane copy "$TEST_TAG" "$TARGET"
+          ACTUAL=$(crane digest "$TARGET")
+          test "$EXPECTED" = "$ACTUAL"
+          echo "promoted $TARGET @$ACTUAL"
+          echo "image: $TARGET @$ACTUAL" >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,67 @@
+# Mokarate FLUX.2 Klein 4B LoRA training config.
+# Rendered by render_config.py from the selected dataset profile.
+# Train on the non-distilled base; evaluate on distilled Klein and Bonsai Ternary.
+job: extension
+config:
+  name: "__RUN_NAME__"
+  process:
+    - type: 'sd_trainer'
+      training_folder: "output"
+      device: cuda:0
+      network:
+        type: "lora"
+        linear: __RANK__
+        linear_alpha: __ALPHA__
+      save:
+        dtype: float16
+        save_every: __SAVE_EVERY__
+        max_step_saves_to_keep: 12
+      datasets:
+        - folder_path: "__DATASET_DIR__"
+          caption_ext: "txt"
+          caption_dropout_rate: 0.05
+          shuffle_tokens: false
+          cache_latents_to_disk: true
+          resolution: [1024]
+      train:
+        batch_size: 1
+        steps: __STEPS__
+        gradient_accumulation: 1
+        train_unet: true
+        train_text_encoder: false
+        gradient_checkpointing: true
+        cache_text_embeddings: true
+        noise_scheduler: "flowmatch"
+        timestep_type: "weighted"
+        optimizer: "adamw8bit"
+        lr: __LEARNING_RATE__
+        ema_config:
+          use_ema: false
+        dtype: bf16
+      model:
+        name_or_path: "black-forest-labs/FLUX.2-klein-base-4B"
+        arch: "flux2_klein_4b"
+        quantize: true
+        qtype: "qfloat8"
+        quantize_te: true
+        qtype_te: "qfloat8"
+        low_vram: true
+        model_kwargs:
+          match_target_res: false
+      sample:
+        sampler: "flowmatch"
+        sample_every: __SAVE_EVERY__
+        sample_start_step: 0
+        width: 832
+        height: 1216
+        prompts: __SAMPLE_PROMPTS__
+        neg: ""
+        seed: 880306
+        walk_seed: true
+        guidance_scale: 4
+        sample_steps: 25
+meta:
+  name: "[name]"
+  version: '1.0'
+  trigger_words:
+    - "__TRIGGER_WORD__"
