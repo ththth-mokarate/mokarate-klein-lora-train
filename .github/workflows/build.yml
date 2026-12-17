@@ -4,7 +4,7 @@ name: Build Mokarate Klein LoRA train image
 # entrypoint renders the config, starts a file server (Salad /ready probe
 # + checkpoint harvest) and runs training. Verify asserts every layer
 # < 10 GB (GHCR limit) and total < 35 GB (Salad limit) before promoting
-# the test tag to :klein1.
+# the test tag to :klein2.
 on:
   workflow_dispatch:
 
@@ -21,7 +21,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 180
     env:
-      TARGET: ghcr.io/ththth-mokarate/mokarate-klein-lora-train:klein1
+      TARGET: ghcr.io/ththth-mokarate/mokarate-klein-lora-train:klein2
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
@@ -111,11 +111,12 @@ jobs:
               --steps 2000 --rank 32 --alpha 32 --learning-rate 1e-4 --save-every 250
             grep -q "FLUX.2-klein-base-4B" /tmp/config.yml
             grep -q "mkrte22" /tmp/config.yml
+            grep -q "quantize_te: false" /tmp/config.yml
             echo "config render verified"
           '
           docker run --rm --entrypoint python3 "$TEST_TAG" -c "import torch; print('torch', torch.__version__, 'cuda', torch.version.cuda)"
 
-      - name: Promote test tag to klein1
+      - name: Promote test tag to klein2
         run: |
           set -euo pipefail
           EXPECTED=$(crane digest "$TEST_TAG")

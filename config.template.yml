@@ -43,7 +43,7 @@ config:
         arch: "flux2_klein_4b"
         quantize: true
         qtype: "qfloat8"
-        quantize_te: true
+        quantize_te: false
         qtype_te: "qfloat8"
         low_vram: true
         model_kwargs:
